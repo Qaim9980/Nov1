@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA 45 Days - Complete Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .week-banner {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .week-banner h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .day-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .day-content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin: 20px 0;
+        }
+        
+        .section h4 {
+            color: #2c3e50;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .code-container {
+            background: #2c3e50;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .code-header {
+            background: #34495e;
+            color: #ecf0f1;
+            padding: 10px 15px;
+            font-size: 0.9em;
+            border-bottom: 1px solid #4a5f7a;
+        }
+        
+        .code-block {
+            color: #ecf0f1;
+            padding: 20px;
+            font-family: 'Courier New', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .complexity-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+        
+        .complexity-badge.time {
+            background: #e74c3c;
+        }
+        
+        .complexity-badge.space {
+            background: #f39c12;
+        }
+        
+        .info-box {
+            background: #e8f6f3;
+            border: 1px solid #1abc9c;
+            border-left: 4px solid #1abc9c;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background: #fef9e7;
+            border: 1px solid #f1c40f;
+            border-left: 4px solid #f1c40f;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .example-box {
+            background: #f4f6f7;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .example-box h5 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .data-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Data Structures & Algorithms</h1>
+            <p>45 Days Complete Mastery Course - From Beginner to Expert</p>
+        </div>
+        
+        <div class="content">
+            <div class="week-banner">
+                <h2>📚 Week 1: Foundation & Basic Data Structures</h2>
+                <p>Building rock-solid fundamentals for your DSA journey</p>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    📖 Day 1: Introduction to DSA & Complexity Analysis
+                </div>
+                <div class="day-content">
+                    <div class="section">
+                        <h4>🎯 What is Data Structure?</h4>
+                        <p>A <span class="highlight">data structure</span> is a specialized format for organizing, processing, retrieving and storing data. It's a way of arranging data on a computer so that it can be accessed and updated efficiently.</p>
+                        
+                        <div class="info-box">
+                            <strong>Key Characteristics:</strong>
+                            <ul>
+                                <li>Defines relationship between data elements</li>
+                                <li>Provides operations to manipulate data</li>
+                                <li>Optimizes memory usage and access time</li>
+                                <li>Forms the foundation of efficient algorithms</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>⚡ What is Algorithm?</h4>
+                        <p>An <span class="highlight">algorithm</span> is a finite sequence of well-defined instructions to solve a computational problem or perform a specific task.</p>
+                        
+                        <div class="example-box">
+                            <h5>Algorithm Properties:</h5>
+                            <ul>
+                                <li><strong>Input:</strong> Zero or more inputs</li>
+                                <li><strong>Output:</strong> At least one output</li>
+                                <li><strong>Definiteness:</strong> Each step clearly defined</li>
+                                <li><strong>Finiteness:</strong> Must terminate after finite steps</li>
+                                <li><strong>Effectiveness:</strong> Steps must be basic enough to execute</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>📊 Time Complexity Analysis</h4>
+                        <p>Time complexity measures how the runtime of an algorithm grows with input size.</p>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Notation</th>
+                                    <th>Name</th>
+                                    <th>Example</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="complexity-badge">O(1)</span></td>
+                                    <td>Constant</td>
+                                    <td>Array access</td>
+                                    <td>Same time regardless of input size</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="complexity-badge">O(log n)</span></td>
+                                    <td>Logarithmic</td>
+                                    <td>Binary search</td>
+                                    <td>Divides problem in half each step</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="complexity-badge">O(n)</span></td>
+                                    <td>Linear</td>
+                                    <td>Linear search</td>
+                                    <td>Time grows linearly with input</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="complexity-badge">O(n log n)</span></td>
+                                    <td>Linearithmic</td>
+                                    <td>Merge sort</td>
+                                    <td>Efficient sorting algorithms</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td>Quadratic</td>
+                                    <td>Bubble sort</td>
+                                    <td>Nested loops over input</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="code-container">
+                            <div class="code-header">Example: Time Complexity Analysis</div>
+                            <div class="code-block">// Finding maximum element in array
+function findMax(arr) {
+    // Base case check
+    if (arr.length === 0) {
+        return null;                    // O(1)
+    }
+    
+    let max = arr[0];                   // O(1) - constant time
+    
+    // Loop through remaining elements
+    for (let i = 1; i < arr.length; i++) {  // O(n) - linear time
+        if (arr[i] > max) {             // O(1) - constant comparison
+            max = arr[i];               // O(1) - constant assignment
+        }
+    }
+    
+    return max;                         // O(1) - constant return
+}
+
+// Overall Analysis:
+// Time Complexity: O(1) + O(n) * O(1) = O(n)
+// Space Complexity: O(1) - only using constant extra space</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>💾 Space Complexity</h4>
+                        <p>Space complexity measures the amount of memory space an algorithm uses relative to input size.</p>
+                        
+                        <div class="warning-box">
+                            <strong>Space Complexity = Auxiliary Space + Input Space</strong><br>
+                            <ul>
+                                <li><strong>Auxiliary Space:</strong> Extra space used by algorithm</li>
+                                <li><strong>Input Space:</strong> Space to store input data</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">Space Complexity Examples</div>
+                            <div class="code-block">// Example 1: O(1) Space Complexity
+function sumArray(arr) {
+    let sum = 0;                        // O(1) space
+    for (let i = 0; i < arr.length; i++) {
+        sum += arr[i];                  // O(1) space
+    }
+    return sum;
+}
+// Space: O(1) - only using constant variables
+
+// Example 2: O(n) Space Complexity  
+function reverseArray(arr) {
+    let reversed = [];                  // O(n) space
+    for (let i = arr.length - 1; i >= 0; i--) {
+        reversed.push(arr[i]);          // Adding n elements
+    }
+    return reversed;
+}
+// Space: O(n) - creating new array of size n</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    🔢 Day 2: Arrays - Foundation & Operations
+                </div>
+                <div class="day-content">
+                    <div class="section">
+                        <h4>📋 Array Fundamentals</h4>
+                        <p>An array is a collection of elements stored in <span class="highlight">contiguous memory locations</span>. Each element can be accessed using its index position.</p>
+                        
+                        <div class="info-box">
+                            <strong>Array Characteristics:</strong>
+                            <ul>
+                                <li><strong>Fixed Size:</strong> Size determined at creation</li>
+                                <li><strong>Homogeneous:</strong> All elements same data type</li>
+                                <li><strong>Random Access:</strong> O(1) access using index</li>
+                                <li><strong>Zero-based Indexing:</strong> First element at index 0</li>
+                                <li><strong>Contiguous Memory:</strong> Elements stored sequentially</li>
+                            </ul>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Time Complexity</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Access</td>
+                                    <td><span class="complexity-badge time">O(1)</span></td>
+                                    <td>Direct access using index</td>
+                                </tr>
+                                <tr>
+                                    <td>Search</td>
+                                    <td><span class="complexity-badge time">O(n)</span></td>
+                                    <td>Linear search through elements</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert</td>
+                                    <td><span class="complexity-badge time">O(n)</span></td>
+                                    <td>Shift elements for insertion</td>
+                                </tr>
+                                <tr>
+                                    <td>Delete</td>
+                                    <td><span class="complexity-badge time">O(n)</span></td>
+                                    <td>Shift elements after deletion</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section">
+                        <h4>🔧 Basic Array Operations</h4>
+                        
+                        <div class="code-container">
+                            <div class="code-header">Array Declaration and Initialization</div>
+                            <div class="code-block">// Different ways to create arrays
+
+// Method 1: Array literal
+let numbers = [1, 2, 3, 4, 5];
+
+// Method 2: Array constructor
+let fruits = new Array("apple", "banana", "orange");
+
+// Method 3: Array with specific size
+let emptyArray = new Array(10);  // Creates array with 10 undefined elements
+
+// Method 4: Array.from()
+let range = Array.from({length: 5}, (_, i) => i + 1);  // [1, 2, 3, 4, 5]
+
+// Accessing elements
+console.log(numbers[0]);        // Output: 1 (first element)
+console.log(numbers[4]);        // Output: 5 (last element)
+console.log(numbers.length);    // Output: 5 (array length)</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">Array Traversal Methods</div>
+                            <div class="code-block">let arr = [10, 20, 30, 40, 50];
+
+// Method 1: Traditional for loop
+function traverseWithFor(arr) {
+    console.log("Using for loop:");
+    for (let i = 0; i < arr.length; i++) {
+        console.log(`Index ${i}: ${arr[i]}`);
+    }
+}
+
+// Method 2: for...of loop (ES6)
+function traverseWithForOf(arr) {
+    console.log("Using for...of loop:");
+    for (let element of arr) {
+        console.log(`Element: ${element}`);
+    }
+}
+
+// Method 3: forEach method
+function traverseWithForEach(arr) {
+    console.log("Using forEach:");
+    arr.forEach((element, index) => {
+        console.log(`Index ${index}: ${element}`);
+    });
+}
+
+// Time Complexity: O(n) for all methods
+// Space Complexity: O(1) - constant extra space</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>🔄 Array Manipulation Examples</h4>
+                        
+                        <div class="example-box">
+                            <h5>Problem 1: Reverse an Array</h5>
+                            <div class="code-container">
+                                <div class="code-header">Multiple Approaches to Reverse Array</div>
+                                <div class="code-block">// Approach 1: Two Pointer Technique (In-place)
+function reverseArrayInPlace(arr) {
+    let start = 0;
+    let end = arr.length - 1;
+    
+    while (start < end) {
+        // Swap elements using destructuring
+        [arr[start], arr[end]] = [arr[end], arr[start]];
+        
+        start++;
+        end--;
+    }
+    
+    return arr;
+}
+
+// Approach 2: Using built-in reverse method
+function reverseArrayBuiltIn(arr) {
+    return arr.slice().reverse();  // slice() creates copy to avoid mutation
+}
+
+// Approach 3: Using recursion
+function reverseArrayRecursive(arr, start = 0, end = arr.length - 1) {
+    // Base case
+    if (start >= end) {
+        return arr;
+    }
+    
+    // Swap current elements
+    [arr[start], arr[end]] = [arr[end], arr[start]];
+    
+    // Recursive call
+    return reverseArrayRecursive(arr, start + 1, end - 1);
+}
+
+// Example usage:
+let originalArray = [1, 2, 3, 4, 5];
+console.log("Original:", originalArray);
+console.log("Reversed:", reverseArrayInPlace([...originalArray]));
+
+// Complexity Analysis:
+// Time: O(n) - visit each element once
+// Space: O(1) for in-place, O(n) for new array</div>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <h5>Problem 2: Find Maximum and Minimum</h5>
+                            <div class="code-container">
+                                <div class="code-header">Finding Min/Max Elements</div>
+                                <div class="code-block">// Approach 1: Single pass to find both min and max
+function findMinMax(arr) {
+    if (arr.length === 0) {
+        return { min: null, max: null };
+    }
+    
+    let min = arr[0];
+    let max = arr[0];
+    
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] < min) {
+            min = arr[i];
+        }
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    
+    return { min, max };
+}
+
+// Approach 2: Using Math.min and Math.max
+function findMinMaxBuiltIn(arr) {
+    if (arr.length === 0) {
+        return { min: null, max: null };
+    }
+    
+    return {
+        min: Math.min(...arr),
+        max: Math.max(...arr)
+    };
+}
+
+// Approach 3: Using reduce
+function findMinMaxReduce(arr) {
+    if (arr.length === 0) {
+        return { min: null, max: null };
+    }
+    
+    return arr.reduce(
+        (acc, curr) => ({
+            min: Math.min(acc.min, curr),
+            max: Math.max(acc.max, curr)
+        }),
+        { min: arr[0], max: arr[0] }
+    );
+}
+
+// Example usage:
+let testArray = [64, 34, 25, 12, 22, 11, 90];
+console.log("Array:", testArray);
+console.log("Min/Max:", findMinMax(testArray));
+
+// Time Complexity: O(n) - single pass through array
+// Space Complexity: O(1) - constant extra space</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="day-card">
+                <div class="day-header">
+                    🔍 Day 3: Searching Algorithms - Linear & Binary Search
+                </div>
+                <div class="day-content">
+                    <div class="section">
+                        <h4>🎯 Linear Search (Sequential Search)</h4>
+                        <p>Linear search checks each element sequentially until the target is found or the array ends.</p>
+                        
+                        <div class="info-box">
+                            <strong>When to use Linear Search:</strong>
+                            <ul>
+                                <li>Array is unsorted</li>
+                                <li>Small dataset</li>
+                                <li>Simple implementation needed</li>
+                                <li>No additional memory constraints</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">Linear Search Implementation</div>
+                            <div class="code-block">// Basic Linear Search
+function linearSearch(arr, target) {
+    // Iterate through each element
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+            return i;  // Return index if found
+        }
+    }
+    return -1;  // Return -1 if not found
+}
+
+// Enhanced Linear Search with additional info
+function linearSearchDetailed(arr, target) {
+    let comparisons = 0;
+    
+    for (let i = 0; i < arr.length; i++) {
+        comparisons++;
+        
+        if (arr[i] === target) {
+            return {
+                found: true,
+                index: i,
+                comparisons: comparisons,
+                element: arr[i]
+            };
+        }
+    }
+    
+    return {
+        found: false,
+        index: -1,
+        comparisons: comparisons,
+        element: null
+    };
+}
+
+// Linear Search for multiple occurrences
+function linearSearchAll(arr, target) {
+    let indices = [];
+    
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+            indices.push(i);
+        }
+    }
+    
+    return indices;
+}
+
+// Example usage:
+let numbers = [64, 34, 25, 12, 22, 11, 90, 22];
+console.log("Linear Search for 22:", linearSearch(numbers, 22));
+console.log("All occurrences of 22:", linearSearchAll(numbers, 22));
+
+// Time Complexity: O(n) - worst case checks all elements
+// Space Complexity: O(1) - constant extra space</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>⚡ Binary Search (Divide and Conquer)</h4>
+                        <p>Binary search efficiently finds elements in <span class="highlight">sorted arrays</span> by repeatedly dividing the search space in half.</p>
+                        
+                        <div class="warning-box">
+                            <strong>Prerequisites for Binary Search:</strong><br>
+                            The array MUST be sorted in ascending or descending order.
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">Binary Search - Iterative Implementation</div>
+                            <div class="code-block">// Iterative Binary Search
+function binarySearch(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+    
+    while (left <= right) {
+        // Calculate middle index (avoid overflow)
+        let mid = Math.floor(left + (right - left) / 2);
+        
+        // Check if target is at mid
+        if (arr[mid] === target) {
+            return mid;
+        }
+        
+        // If target is smaller, search left half
+        if (arr[mid] > target) {
+            right = mid - 1;
+        }
+        // If target is larger, search right half
+        else {
+            left = mid + 1;
+        }
+    }
+    
+    return -1;  // Element not found
+}
+
+// Binary Search with step-by-step tracking
+function binarySearchDetailed(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+    let steps = [];
+    
+    while (left <= right) {
+        let mid = Math.floor(left + (right - left) / 2);
+        
+        steps.push({
+            step: steps.length + 1,
+            left: left,
+            right: right,
+            mid: mid,
+            midValue: arr[mid],
+            comparison: arr[mid] === target ? 'found' : 
+                       arr[mid] > target ? 'go left' : 'go right'
+        });
+        
+        if (arr[mid] === target) {
+            return {
+                found: true,
+                index: mid,
+                steps: steps,
+                totalSteps: steps.length
+            };
+        }
+        
+        if (arr[mid] > target) {
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+    
+    return {
+        found: false,
+        index: -1,
+        steps: steps,
+        totalSteps: steps.length
+    };
+}
+
+// Example usage:
+let sortedArray = [11, 12, 22, 25, 34, 64, 90];
+console.log("Binary Search for 25:", binarySearch(sortedArray, 25));
+console.log("Detailed search:", binarySearchDetailed(sortedArray, 25));
+
+// Time Complexity: O(log n) - halves search space each iteration
+// Space Complexity: O(1) - constant extra space</div>
+                        </div>
+
+                        <div class="code-container">
+                            <div class="code-header">Binary Search - Recursive Implementation</div>
+                            <div class="code-block">// Recursive Binary Search
+function binarySearchRecursive(arr, target, left = 0, right = arr.length - 1) {
+    // Base case: element not found
+    if (left > right) {
+        return -1;
+    }
+    
+    // Calculate middle index
+    let mid = Math.floor(left + (right - left) / 2);
+    
+    // Base case: element found
+    if (arr[mid] === target) {
+        return mid;
+    }
+    
+    // Recursive case: search left half
+    if (arr[mid] > target) {
+        return binarySearchRecursive(arr, target, left, mid - 1);
+    }
+    
+    // Recursive case: search right half
+    return binarySearchRecursive(arr, target, mid + 1, right);
+}
+
+// Binary Search variations
+function binarySearchFirstOccurrence(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+    let result = -1;
+    
+    while (left <= right) {
+        let mid = Math.floor(left + (right - left) / 2);
+        
+        if (arr[mid] === target) {
+            result = mid;
+            right = mid - 1;  // Continue searching left for first occurrence
+        } else if (arr[mid] > target) {
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+    
+    return result;
+}
+
+function binarySearchLastOccurrence(arr, target) {
+    let left = 0;
+    let right = arr.length - 1;
+    let result = -1;
+    
+    while (left <= right) {
+        let mid = Math.floor(left + (right - left) / 2);
+        
+        if (arr[mid] === target) {
+            result = mid;
+            left = mid + 1;  // Continue searching right for last occurrence
+        } else if (arr[mid] > target) {
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+    
+    return result;
+}
+
+// Time Complexity: O(log n) for all variations
+// Space Complexity: O(log n) for recursive (call stack), O(1) for iterative</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>📊 Search Algorithm Comparison</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Time Complexity</th>
+                                    <th>Space Complexity</th>
+                                    <th>Prerequisites</th>
+                                    <th>Best Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Linear Search</td>
+                                    <td><span class="complexity-badge time">O(n)</span></td>
+                                    <td><span class="complexity-badge space">O(1)</span></td>
+                                    <td>None</td>
+                                    <td>Small or unsorted arrays</td>
+                                </tr>
+                                <tr>
+                                    <td>Binary Search</td>
+                                    <td><span class="complexity-badge time">O(log n)</span></td>
+                                    <td><span class="complexity-badge space">O(1)</span></td>
+                                    <td>Sorted array</td>
+                                    <td>Large sorted arrays</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card">
+                <div class="day-header">
+                    🔄 Day 4: Sorting Algorithms - Bubble, Selection & Insertion
+                </div>
+                <div class="day-content">
+                    <div class="section">
+                        <h4>🫧 Bubble Sort</h4>
+                        <p>Bubble sort repeatedly compares adjacent elements and swaps them if they're in wrong order.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">Bubble Sort Implementation</div>
+                            <div class="code-block">// Basic Bubble Sort
+function bubbleSort(arr) {
+    let n = arr.length;
+    let swapped;
+    
+    // Outer loop for number of passes
+    for (let i = 0; i < n - 1; i++) {
+        swapped = false;
+        
+        // Inner loop for comparisons in each pass
+        for (let j = 0; j < n - i - 1; j++) {
+            // Compare adjacent elements
+            if (arr[j] > arr[j + 1]) {
+                // Swap if they're in wrong order
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                swapped = true;
+            }
+        }
+        
+        // If no swapping occurred, array is sorted
+        if (!swapped) {
+            break;
+        }
+    }
+    
+    return arr;
+}
+
+// Optimized Bubble Sort with step tracking
+function bubbleSortDetailed(arr) {
+    let n = arr.length;
+    let steps = [];
+    let totalSwaps = 0;
+    let totalComparisons = 0;
+    
+    for (let i = 0; i < n - 1; i++) {
+        let swapped = false;
+        let passSwaps = 0;
+        
+        for (let j = 0; j < n - i - 1; j++) {
+            totalComparisons++;
+            
+            if (arr[j] > arr[j + 1]) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                swapped = true;
+                passSwaps++;
+                totalSwaps++;
+            }
+        }
+        
+        steps.push({
+            pass: i + 1,
+            array: [...arr],
+            swaps: passSwaps,
+            sorted: !swapped
+        });
+        
+        if (!swapped) break;
+    }
+    
+    return {
+        sortedArray: arr,
+        steps: steps,
+        totalSwaps: totalSwaps,
+        totalComparisons: totalComparisons
+    };
+}
+
+// Example usage:
+let unsortedArray = [64, 34, 25, 12, 22, 11, 90];
+console.log("Original:", unsortedArray);
+console.log("Bubble Sorted:", bubbleSort([...unsortedArray]));
+
+// Time Complexity: 
+// - Best Case: O(n) - already sorted
+// - Average Case: O(n²)
+// - Worst Case: O(n²) - reverse sorted
+// Space Complexity: O(1) - in-place sorting</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>🎯 Selection Sort</h4>
+                        <p>Selection sort finds the minimum element and places it at the beginning, then repeats for remaining elements.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">Selection Sort Implementation</div>
+                            <div class="code-block">// Basic Selection Sort
+function selectionSort(arr) {
+    let n = arr.length;
+    
+    // Traverse through all array elements
+    for (let i = 0; i < n - 1; i++) {
+        // Find minimum element in remaining unsorted array
+        let minIndex = i;
+        
+        for (let j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        
+        // Swap the found minimum element with first element
+        if (minIndex !== i) {
+            [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+        }
+    }
+    
+    return arr;
+}
+
+// Selection Sort with detailed tracking
+function selectionSortDetailed(arr) {
+    let n = arr.length;
+    let steps = [];
+    let totalSwaps = 0;
+    let totalComparisons = 0;
+    
+    for (let i = 0; i < n - 1; i++) {
+        let minIndex = i;
+        let comparisons = 0;
+        
+        // Find minimum in remaining array
+        for (let j = i + 1; j < n; j++) {
+            comparisons++;
+            totalComparisons++;
+            
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        
+        // Swap if needed
+        let swapped = false;
+        if (minIndex !== i) {
+            [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+            swapped = true;
+            totalSwaps++;
+        }
+        
+        steps.push({
+            pass: i + 1,
+            minFound: arr[i],
+            minIndex: minIndex,
+            swapped: swapped,
+            comparisons: comparisons,
+            array: [...arr]
+        });
+    }
+    
+    return {
+        sortedArray: arr,
+        steps: steps,
+        totalSwaps: totalSwaps,
+        totalComparisons: totalComparisons
+    };
+}
+
+// Selection Sort for finding kth smallest element
+function selectionSortKthSmallest(arr, k) {
+    let n = arr.length;
+    
+    for (let i = 0; i < k; i++) {
+        let minIndex = i;
+        
+        for (let j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        
+        [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+    }
+    
+    return arr[k - 1];  // Return kth smallest (0-indexed)
+}
+
+// Time Complexity: O(n²) in all cases
+// Space Complexity: O(1) - in-place sorting
+// Note: Selection sort performs minimum number of swaps</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>📝 Insertion Sort</h4>
+                        <p>Insertion sort builds the sorted array one element at a time by inserting each element into its correct position.</p>
+                        
+                        <div class="code-container">
+                            <div class="code-header">Insertion Sort Implementation</div>
+                            <div class="code-block">// Basic Insertion Sort
+function insertionSort(arr) {
+    // Start from second element (index 1)
+    for (let i = 1; i < arr.length; i++) {
+        let key = arr[i];  // Current element to be positioned
+        let j = i - 1;     // Index of last element in sorted portion
+        
+        // Move elements greater than key one position ahead
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        
+        // Insert key at correct position
+        arr[j + 1] = key;
+    }
+    
+    return arr;
+}
+
+// Insertion Sort with detailed steps
+function insertionSortDetailed(arr) {
+    let steps = [];
+    let totalShifts = 0;
+    let totalComparisons = 0;
+    
+    for (let i = 1; i < arr.length; i++) {
+        let key = arr[i];
+        let j = i - 1;
+        let shifts = 0;
+        let comparisons = 0;
+        
+        // Find correct position for key
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+            shifts++;
+            comparisons++;
+            totalShifts++;
+            totalComparisons++;
+        }
+        
+        if (j >= 0) comparisons++;  // Last comparison that failed
+        totalComparisons += comparisons;
+        
+        arr[j + 1] = key;
+        
+        steps.push({
+            pass: i,
+            key: key,
+            insertedAt: j + 1,
+            shifts: shifts,
+            comparisons: comparisons,
+            array: [...arr]
+        });
+    }
+    
+    return {
+        sortedArray: arr,
+        steps: steps,
+        totalShifts: totalShifts,
+        totalComparisons: totalComparisons
+    };
+}
+
+// Binary Insertion Sort (optimization)
+function binaryInsertionSort(arr) {
+    for (let i = 1; i < arr.length; i++) {
+        let key = arr[i];
+        let left = 0;
+        let right = i;
+        
+        // Binary search for insertion position
+        while (left < right) {
+            let mid = Math.floor((left + right) / 2);
+            if (arr[mid] > key) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        
+        // Shift elements and insert
+        for (let j = i; j > left; j--) {
+            arr[j] = arr[j - 1];
+        }
+        arr[left] = key;
+    }
+    
+    return arr;
+}
+
+// Time Complexity:
+// - Best Case: O(n) - already sorted
+// - Average Case: O(n²)
+// - Worst Case: O(n²) - reverse sorted
+// Space Complexity: O(1) - in-place sorting
+// Note: Efficient for small datasets and nearly sorted arrays</div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h4>📈 Sorting Algorithm Comparison</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Best Case</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                    <th>Space</th>
+                                    <th>Stable</th>
+                                    <th>Adaptive</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bubble Sort</td>
+                                    <td><span class="complexity-badge">O(n)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge space">O(1)</span></td>
+                                    <td>✅ Yes</td>
+                                    <td>✅ Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Selection Sort</td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge space">O(1)</span></td>
+                                    <td>❌ No</td>
+                                    <td>❌ No</td>
+                                </tr>
+                                <tr>
+                                    <td>Insertion Sort</td>
+                                    <td><span class="complexity-badge">O(n)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge">O(n²)</span></td>
+                                    <td><span class="complexity-badge space">O(1)</span></td>
+                                    <td>✅ Yes</td>
+                                    <td>✅ Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

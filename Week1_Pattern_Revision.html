@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: Pattern-based Revision - DSA Master</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h2 {
+            font-size: 1.4em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .week-info {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content { 
+            padding: 40px; 
+            background: #f8fafc;
+        }
+        
+        .day-section {
+            background: #ffffff;
+            border-radius: 16px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .day-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 25px 30px;
+            font-size: 1.5em;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
+        }
+        
+        .day-content {
+            padding: 35px;
+        }
+        
+        .pattern-info {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 5px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .problem-card {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            border-color: #3b82f6;
+        }
+        
+        .problem-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .problem-title {
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            font-size: 1.15em;
+            line-height: 1.4;
+        }
+        
+        .problem-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .problem-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin: 8px 8px 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .easy { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+            color: white; 
+        }
+        .medium { 
+            background: linear-gradient(135deg, #f59e0b, #d97706); 
+            color: white; 
+        }
+        .hard { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); 
+            color: white; 
+        }
+        
+        .code-template {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            position: relative;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-template::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+        }
+        
+        .pattern-template {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .pattern-template h4 {
+            color: #1e293b;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .stats-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .problem-count {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .key-concepts {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .key-concepts h4 {
+            color: #92400e;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .concept-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .concept-list li {
+            background: #ffffff;
+            margin: 8px 0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .concept-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Syntax highlighting for code */
+        .keyword { color: #c792ea; }
+        .string { color: #c3e88d; }
+        .comment { color: #546e7a; font-style: italic; }
+        .function { color: #82aaff; }
+        .number { color: #f78c6c; }
+        .operator { color: #89ddff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔁 Week 1: Pattern-based Revision</h1>
+            <h2>Solidify Core Concepts & High-Frequency Problems</h2>
+            <div class="week-info">
+                <p><strong>🎯 Goal:</strong> Master fundamental patterns through intensive practice</p>
+                <p><strong>📊 Target:</strong> 57+ medium-hard problems across 7 key patterns</p>
+                <p><strong>⚡ Focus:</strong> Pattern recognition + Implementation speed</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Day 1: Sliding Window & Two Pointers -->
+            <div class="day-section">
+                <div class="day-header">
+                    📊 Day 1: Sliding Window & Two Pointers
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Optimize array/string problems from O(n²) to O(n) using window techniques and pointer manipulation.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Fixed vs Variable size sliding window</li>
+                            <li>Two pointers: same direction vs opposite direction</li>
+                            <li>Window expansion and contraction logic</li>
+                            <li>Maintaining window invariants</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Sliding Window Template:</h4>
+                        <div class="code-template"><span class="keyword">function</span> <span class="function">slidingWindow</span>(arr, condition) {
+    <span class="keyword">let</span> left = <span class="number">0</span>, right = <span class="number">0</span>;
+    <span class="keyword">let</span> windowState = <span class="function">initializeWindow</span>();
+    <span class="keyword">let</span> result = <span class="function">initializeResult</span>();
+    
+    <span class="keyword">while</span> (right < arr.length) {
+        <span class="comment">// Expand window</span>
+        <span class="function">updateWindowState</span>(arr[right]);
+        
+        <span class="comment">// Contract window if needed</span>
+        <span class="keyword">while</span> (<span class="function">windowViolatesCondition</span>()) {
+            <span class="function">updateWindowState</span>(arr[left]);
+            left++;
+        }
+        
+        <span class="comment">// Update result</span>
+        <span class="function">updateResult</span>(windowState);
+        right++;
+    }
+    
+    <span class="keyword">return</span> result;
+}
+
+<span class="comment">// Example: Maximum Subarray Sum</span>
+<span class="keyword">function</span> <span class="function">maxSubarraySum</span>(arr, k) {
+    <span class="keyword">let</span> windowSum = <span class="number">0</span>;
+    <span class="keyword">let</span> maxSum = -<span class="number">Infinity</span>;
+    
+    <span class="comment">// Calculate sum of first window</span>
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < k; i++) {
+        windowSum += arr[i];
+    }
+    maxSum = windowSum;
+    
+    <span class="comment">// Slide the window</span>
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = k; i < arr.length; i++) {
+        windowSum = windowSum - arr[i - k] + arr[i];
+        maxSum = Math.<span class="function">max</span>(maxSum, windowSum);
+    }
+    
+    <span class="keyword">return</span> maxSum;
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">12</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Maximum Subarray (Kadane's Algorithm)</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/maximum-subarray/" class="problem-link">LC #53</a>
+                            <p>Find contiguous subarray with maximum sum</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Container With Most Water</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/container-with-most-water/" class="problem-link">LC #11</a>
+                            <p>Two pointers to find maximum area</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Longest Substring Without Repeating</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" class="problem-link">LC #3</a>
+                            <p>Sliding window with character tracking</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Minimum Window Substring</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/minimum-window-substring/" class="problem-link">LC #76</a>
+                            <p>Variable size window with character frequency</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Sliding Window Maximum</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/sliding-window-maximum/" class="problem-link">LC #239</a>
+                            <p>Deque-based sliding window</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Two Sum</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/two-sum/" class="problem-link">LC #1</a>
+                            <p>Hash map approach for target sum</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. 3Sum</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/3sum/" class="problem-link">LC #15</a>
+                            <p>Two pointers after sorting</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Trapping Rain Water</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/trapping-rain-water/" class="problem-link">LC #42</a>
+                            <p>Two pointers with height tracking</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">9. Longest Repeating Character Replacement</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/longest-repeating-character-replacement/" class="problem-link">LC #424</a>
+                            <p>Sliding window with character replacement</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">10. Permutation in String</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/permutation-in-string/" class="problem-link">LC #567</a>
+                            <p>Fixed window with frequency matching</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">11. Fruit Into Baskets</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/fruit-into-baskets/" class="problem-link">LC #904</a>
+                            <p>At most 2 distinct characters</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">12. Subarrays with K Different Integers</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/subarrays-with-k-different-integers/" class="problem-link">LC #992</a>
+                            <p>Exactly K = At most K - At most K-1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2: Fast & Slow Pointers, Prefix Sums -->
+            <div class="day-section">
+                <div class="day-header">
+                    🏃‍♂️ Day 2: Fast & Slow Pointers, Prefix Sums
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Cycle detection, middle element finding, and cumulative sum optimizations.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Floyd's Cycle Detection (Tortoise & Hare)</li>
+                            <li>Finding cycle start and length</li>
+                            <li>Prefix sum for range queries</li>
+                            <li>2D prefix sums for matrix problems</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Fast & Slow Pointers Template:</h4>
+                        <div class="code-template"><span class="keyword">function</span> <span class="function">detectCycle</span>(head) {
+    <span class="keyword">let</span> slow = head, fast = head;
+    
+    <span class="comment">// Phase 1: Detect if cycle exists</span>
+    <span class="keyword">while</span> (fast && fast.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+        <span class="keyword">if</span> (slow === fast) <span class="keyword">break</span>;
+    }
+    
+    <span class="keyword">if</span> (!fast || !fast.next) <span class="keyword">return</span> <span class="keyword">null</span>;
+    
+    <span class="comment">// Phase 2: Find cycle start</span>
+    slow = head;
+    <span class="keyword">while</span> (slow !== fast) {
+        slow = slow.next;
+        fast = fast.next;
+    }
+    
+    <span class="keyword">return</span> slow;
+}
+
+<span class="comment">// Example: Find Middle of Linked List</span>
+<span class="keyword">function</span> <span class="function">findMiddle</span>(head) {
+    <span class="keyword">let</span> slow = head;
+    <span class="keyword">let</span> fast = head;
+    
+    <span class="keyword">while</span> (fast && fast.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    
+    <span class="keyword">return</span> slow;
+}
+
+<span class="comment">// Example: Prefix Sum Array</span>
+<span class="keyword">function</span> <span class="function">buildPrefixSum</span>(arr) {
+    <span class="keyword">let</span> prefixSum = [<span class="number">0</span>];
+    
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < arr.length; i++) {
+        prefixSum[i + <span class="number">1</span>] = prefixSum[i] + arr[i];
+    }
+    
+    <span class="keyword">return</span> prefixSum;
+}
+
+<span class="comment">// Range Sum Query using Prefix Sum</span>
+<span class="keyword">function</span> <span class="function">rangeSum</span>(prefixSum, left, right) {
+    <span class="keyword">return</span> prefixSum[right + <span class="number">1</span>] - prefixSum[left];
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">10</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Linked List Cycle</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/linked-list-cycle/" class="problem-link">LC #141</a>
+                            <p>Basic cycle detection using Floyd's algorithm</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Linked List Cycle II</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/linked-list-cycle-ii/" class="problem-link">LC #142</a>
+                            <p>Find the start of the cycle</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Middle of Linked List</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/middle-of-the-linked-list/" class="problem-link">LC #876</a>
+                            <p>Find middle using fast/slow pointers</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Happy Number</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/happy-number/" class="problem-link">LC #202</a>
+                            <p>Cycle detection in number sequences</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Find Duplicate Number</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/find-the-duplicate-number/" class="problem-link">LC #287</a>
+                            <p>Array as linked list cycle detection</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Subarray Sum Equals K</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/subarray-sum-equals-k/" class="problem-link">LC #560</a>
+                            <p>Prefix sum with hash map</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Range Sum Query - Immutable</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/range-sum-query-immutable/" class="problem-link">LC #303</a>
+                            <p>Basic prefix sum implementation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Range Sum Query 2D</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/range-sum-query-2d-immutable/" class="problem-link">LC #304</a>
+                            <p>2D prefix sum for matrix queries</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">9. Continuous Subarray Sum</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/continuous-subarray-sum/" class="problem-link">LC #523</a>
+                            <p>Prefix sum modulo with hash map</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">10. Product of Array Except Self</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/product-of-array-except-self/" class="problem-link">LC #238</a>
+                            <p>Prefix and suffix product arrays</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3: Binary Search Variants -->
+            <div class="day-section">
+                <div class="day-header">
+                    🔍 Day 3: Binary Search Variants
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Master all variations of binary search for different problem types and edge cases.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Search in rotated/shifted arrays</li>
+                            <li>Finding first/last occurrence</li>
+                            <li>Search in 2D matrices</li>
+                            <li>Binary search on answer space</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Binary Search Template:</h4>
+                        <div class="code-template"><span class="keyword">function</span> <span class="function">binarySearch</span>(arr, target) {
+    <span class="keyword">let</span> left = <span class="number">0</span>, right = arr.length - <span class="number">1</span>;
+    
+    <span class="keyword">while</span> (left <= right) {
+        <span class="keyword">let</span> mid = left + Math.<span class="function">floor</span>((right - left) / <span class="number">2</span>);
+        
+        <span class="keyword">if</span> (arr[mid] === target) {
+            <span class="keyword">return</span> mid;
+        } <span class="keyword">else if</span> (arr[mid] < target) {
+            left = mid + <span class="number">1</span>;
+        } <span class="keyword">else</span> {
+            right = mid - <span class="number">1</span>;
+        }
+    }
+    
+    <span class="keyword">return</span> -<span class="number">1</span>; <span class="comment">// Not found</span>
+}
+
+<span class="comment">// Find First Occurrence</span>
+<span class="keyword">function</span> <span class="function">findFirst</span>(arr, target) {
+    <span class="keyword">let</span> left = <span class="number">0</span>, right = arr.length - <span class="number">1</span>;
+    <span class="keyword">let</span> result = -<span class="number">1</span>;
+    
+    <span class="keyword">while</span> (left <= right) {
+        <span class="keyword">let</span> mid = left + Math.<span class="function">floor</span>((right - left) / <span class="number">2</span>);
+        
+        <span class="keyword">if</span> (arr[mid] === target) {
+            result = mid;
+            right = mid - <span class="number">1</span>; <span class="comment">// Continue searching left</span>
+        } <span class="keyword">else if</span> (arr[mid] < target) {
+            left = mid + <span class="number">1</span>;
+        } <span class="keyword">else</span> {
+            right = mid - <span class="number">1</span>;
+        }
+    }
+    
+    <span class="keyword">return</span> result;
+}
+
+<span class="comment">// Binary Search on Answer Space</span>
+<span class="keyword">function</span> <span class="function">binarySearchAnswer</span>(condition, left, right) {
+    <span class="keyword">while</span> (left < right) {
+        <span class="keyword">let</span> mid = left + Math.<span class="function">floor</span>((right - left) / <span class="number">2</span>);
+        
+        <span class="keyword">if</span> (<span class="function">condition</span>(mid)) {
+            right = mid;
+        } <span class="keyword">else</span> {
+            left = mid + <span class="number">1</span>;
+        }
+    }
+    
+    <span class="keyword">return</span> left;
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">8</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Binary Search</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/binary-search/" class="problem-link">LC #704</a>
+                            <p>Classic binary search implementation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Search in Rotated Sorted Array</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" class="problem-link">LC #33</a>
+                            <p>Binary search in rotated array</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Find First and Last Position</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" class="problem-link">LC #34</a>
+                            <p>Find range of target element</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Search a 2D Matrix</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/search-a-2d-matrix/" class="problem-link">LC #74</a>
+                            <p>Binary search in sorted matrix</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Find Peak Element</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/find-peak-element/" class="problem-link">LC #162</a>
+                            <p>Binary search for peak in unsorted array</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Koko Eating Bananas</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/koko-eating-bananas/" class="problem-link">LC #875</a>
+                            <p>Binary search on answer space</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Time Based Key-Value Store</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/time-based-key-value-store/" class="problem-link">LC #981</a>
+                            <p>Binary search with timestamps</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Median of Two Sorted Arrays</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" class="problem-link">LC #4</a>
+                            <p>Advanced binary search partition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4: Backtracking -->
+            <div class="day-section">
+                <div class="day-header">
+                    🔄 Day 4: Backtracking (Sudoku Solver, N-Queens)
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Systematic exploration of solution space with pruning and constraint satisfaction.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Choice, constraint, and goal framework</li>
+                            <li>Pruning invalid branches early</li>
+                            <li>State space tree traversal</li>
+                            <li>Backtrack and restore state</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Backtracking Template:</h4>
+                        <div class="code-template"><span class="keyword">function</span> <span class="function">backtrack</span>(path, choices, result) {
+    <span class="comment">// Base case: solution found</span>
+    <span class="keyword">if</span> (<span class="function">isComplete</span>(path)) {
+        result.<span class="function">push</span>([...path]);
+        <span class="keyword">return</span>;
+    }
+    
+    <span class="comment">// Try each choice</span>
+    <span class="keyword">for</span> (<span class="keyword">let</span> choice <span class="keyword">of</span> choices) {
+        <span class="comment">// Check if choice is valid</span>
+        <span class="keyword">if</span> (<span class="function">isValid</span>(path, choice)) {
+            <span class="comment">// Make choice</span>
+            path.<span class="function">push</span>(choice);
+            
+            <span class="comment">// Recurse with updated choices</span>
+            <span class="function">backtrack</span>(path, <span class="function">getNextChoices</span>(choice), result);
+            
+            <span class="comment">// Backtrack: undo choice</span>
+            path.<span class="function">pop</span>();
+        }
+    }
+}
+
+<span class="comment">// Example: Generate Parentheses</span>
+<span class="keyword">function</span> <span class="function">generateParenthesis</span>(n) {
+    <span class="keyword">let</span> result = [];
+    
+    <span class="keyword">function</span> <span class="function">backtrack</span>(current, open, close) {
+        <span class="comment">// Base case: complete parentheses</span>
+        <span class="keyword">if</span> (current.length === <span class="number">2</span> * n) {
+            result.<span class="function">push</span>(current);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="comment">// Add opening parenthesis</span>
+        <span class="keyword">if</span> (open < n) {
+            <span class="function">backtrack</span>(current + <span class="string">'('</span>, open + <span class="number">1</span>, close);
+        }
+        
+        <span class="comment">// Add closing parenthesis</span>
+        <span class="keyword">if</span> (close < open) {
+            <span class="function">backtrack</span>(current + <span class="string">')'</span>, open, close + <span class="number">1</span>);
+        }
+    }
+    
+    <span class="function">backtrack</span>(<span class="string">''</span>, <span class="number">0</span>, <span class="number">0</span>);
+    <span class="keyword">return</span> result;
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">9</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Sudoku Solver</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/sudoku-solver/" class="problem-link">LC #37</a>
+                            <p>Classic constraint satisfaction problem</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. N-Queens</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/n-queens/" class="problem-link">LC #51</a>
+                            <p>Place N queens on N×N chessboard</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Generate Parentheses</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/generate-parentheses/" class="problem-link">LC #22</a>
+                            <p>Generate all valid parentheses combinations</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Permutations</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/permutations/" class="problem-link">LC #46</a>
+                            <p>Generate all permutations of array</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Combination Sum</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/combination-sum/" class="problem-link">LC #39</a>
+                            <p>Find combinations that sum to target</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Word Search</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/word-search/" class="problem-link">LC #79</a>
+                            <p>Find word in 2D character grid</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Palindrome Partitioning</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/palindrome-partitioning/" class="problem-link">LC #131</a>
+                            <p>Partition string into palindromes</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Letter Combinations of Phone Number</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/" class="problem-link">LC #17</a>
+                            <p>Generate letter combinations from digits</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">9. Subsets</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/subsets/" class="problem-link">LC #78</a>
+                            <p>Generate all possible subsets</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5: Recursion & Memoization -->
+            <div class="day-section">
+                <div class="day-header">
+                    🔁 Day 5: Recursion & Memoization
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Optimize recursive solutions using memoization and understand recursive problem decomposition.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Top-down vs bottom-up approaches</li>
+                            <li>Overlapping subproblems identification</li>
+                            <li>Memoization with hash maps</li>
+                            <li>Base case and recursive case design</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Memoization Template:</h4>
+                        <div class="code-template"><span class="keyword">function</span> <span class="function">memoizedRecursion</span>(n, memo = {}) {
+    <span class="comment">// Check if already computed</span>
+    <span class="keyword">if</span> (n <span class="keyword">in</span> memo) {
+        <span class="keyword">return</span> memo[n];
+    }
+    
+    <span class="comment">// Base case</span>
+    <span class="keyword">if</span> (<span class="function">baseCondition</span>(n)) {
+        <span class="keyword">return</span> memo[n] = <span class="function">baseValue</span>(n);
+    }
+    
+    <span class="comment">// Recursive case with memoization</span>
+    memo[n] = <span class="function">recursiveLogic</span>(n, memo);
+    <span class="keyword">return</span> memo[n];
+}
+
+<span class="comment">// Example: Fibonacci with Memoization</span>
+<span class="keyword">function</span> <span class="function">fibonacci</span>(n, memo = {}) {
+    <span class="keyword">if</span> (n <span class="keyword">in</span> memo) <span class="keyword">return</span> memo[n];
+    
+    <span class="keyword">if</span> (n <= <span class="number">1</span>) {
+        <span class="keyword">return</span> memo[n] = n;
+    }
+    
+    memo[n] = <span class="function">fibonacci</span>(n - <span class="number">1</span>, memo) + <span class="function">fibonacci</span>(n - <span class="number">2</span>, memo);
+    <span class="keyword">return</span> memo[n];
+}
+
+<span class="comment">// Example: Coin Change with Memoization</span>
+<span class="keyword">function</span> <span class="function">coinChange</span>(coins, amount, memo = {}) {
+    <span class="keyword">if</span> (amount <span class="keyword">in</span> memo) <span class="keyword">return</span> memo[amount];
+    
+    <span class="keyword">if</span> (amount === <span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;
+    <span class="keyword">if</span> (amount < <span class="number">0</span>) <span class="keyword">return</span> -<span class="number">1</span>;
+    
+    <span class="keyword">let</span> minCoins = <span class="number">Infinity</span>;
+    
+    <span class="keyword">for</span> (<span class="keyword">let</span> coin <span class="keyword">of</span> coins) {
+        <span class="keyword">let</span> result = <span class="function">coinChange</span>(coins, amount - coin, memo);
+        <span class="keyword">if</span> (result !== -<span class="number">1</span>) {
+            minCoins = Math.<span class="function">min</span>(minCoins, result + <span class="number">1</span>);
+        }
+    }
+    
+    memo[amount] = minCoins === <span class="number">Infinity</span> ? -<span class="number">1</span> : minCoins;
+    <span class="keyword">return</span> memo[amount];
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">8</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Fibonacci Number</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/fibonacci-number/" class="problem-link">LC #509</a>
+                            <p>Classic memoization example</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Climbing Stairs</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/climbing-stairs/" class="problem-link">LC #70</a>
+                            <p>Dynamic programming with recursion</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. House Robber</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/house-robber/" class="problem-link">LC #198</a>
+                            <p>Recursive decision making with memoization</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Decode Ways</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/decode-ways/" class="problem-link">LC #91</a>
+                            <p>String decoding with recursive choices</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Unique Paths</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/unique-paths/" class="problem-link">LC #62</a>
+                            <p>Grid traversal with memoization</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Word Break</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/word-break/" class="problem-link">LC #139</a>
+                            <p>String segmentation with recursion</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Longest Increasing Subsequence</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/longest-increasing-subsequence/" class="problem-link">LC #300</a>
+                            <p>Recursive LIS with memoization</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Coin Change</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/coin-change/" class="problem-link">LC #322</a>
+                            <p>Minimum coins with recursive approach</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6: Linked List, Stack, Queue -->
+            <div class="day-section">
+                <div class="day-header">
+                    🔗 Day 6: Linked List, Stack, Queue
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Master fundamental data structure operations and their applications in complex problems.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Linked list manipulation techniques</li>
+                            <li>Stack for expression evaluation and parsing</li>
+                            <li>Queue for BFS and level processing</li>
+                            <li>Monotonic stack/queue applications</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Linked List & Stack Templates:</h4>
+                        <div class="code-template"><span class="comment">// Linked List Reversal</span>
+<span class="keyword">function</span> <span class="function">reverseLinkedList</span>(head) {
+    <span class="keyword">let</span> prev = <span class="keyword">null</span>;
+    <span class="keyword">let</span> current = head;
+    
+    <span class="keyword">while</span> (current) {
+        <span class="keyword">let</span> next = current.next;
+        current.next = prev;
+        prev = current;
+        current = next;
+    }
+    
+    <span class="keyword">return</span> prev; <span class="comment">// New head</span>
+}
+
+<span class="comment">// Merge Two Sorted Lists</span>
+<span class="keyword">function</span> <span class="function">mergeTwoLists</span>(l1, l2) {
+    <span class="keyword">let</span> dummy = <span class="keyword">new</span> <span class="function">ListNode</span>(<span class="number">0</span>);
+    <span class="keyword">let</span> current = dummy;
+    
+    <span class="keyword">while</span> (l1 && l2) {
+        <span class="keyword">if</span> (l1.val <= l2.val) {
+            current.next = l1;
+            l1 = l1.next;
+        } <span class="keyword">else</span> {
+            current.next = l2;
+            l2 = l2.next;
+        }
+        current = current.next;
+    }
+    
+    <span class="comment">// Attach remaining nodes</span>
+    current.next = l1 || l2;
+    
+    <span class="keyword">return</span> dummy.next;
+}
+
+<span class="comment">// Min Stack Implementation</span>
+<span class="keyword">class</span> <span class="function">MinStack</span> {
+    <span class="function">constructor</span>() {
+        <span class="keyword">this</span>.stack = [];
+        <span class="keyword">this</span>.minStack = [];
+    }
+    
+    <span class="function">push</span>(val) {
+        <span class="keyword">this</span>.stack.<span class="function">push</span>(val);
+        
+        <span class="keyword">if</span> (<span class="keyword">this</span>.minStack.length === <span class="number">0</span> || 
+            val <= <span class="keyword">this</span>.minStack[<span class="keyword">this</span>.minStack.length - <span class="number">1</span>]) {
+            <span class="keyword">this</span>.minStack.<span class="function">push</span>(val);
+        }
+    }
+    
+    <span class="function">pop</span>() {
+        <span class="keyword">let</span> popped = <span class="keyword">this</span>.stack.<span class="function">pop</span>();
+        
+        <span class="keyword">if</span> (popped === <span class="keyword">this</span>.minStack[<span class="keyword">this</span>.minStack.length - <span class="number">1</span>]) {
+            <span class="keyword">this</span>.minStack.<span class="function">pop</span>();
+        }
+        
+        <span class="keyword">return</span> popped;
+    }
+    
+    <span class="function">getMin</span>() {
+        <span class="keyword">return</span> <span class="keyword">this</span>.minStack[<span class="keyword">this</span>.minStack.length - <span class="number">1</span>];
+    }
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">10</div>
+                        <div>Essential Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Reverse Linked List</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/reverse-linked-list/" class="problem-link">LC #206</a>
+                            <p>Basic linked list reversal</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Merge Two Sorted Lists</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/merge-two-sorted-lists/" class="problem-link">LC #21</a>
+                            <p>Merge two sorted linked lists</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Remove Nth Node From End</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" class="problem-link">LC #19</a>
+                            <p>Two-pass or one-pass with two pointers</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Valid Parentheses</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/valid-parentheses/" class="problem-link">LC #20</a>
+                            <p>Stack for bracket matching</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Min Stack</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/min-stack/" class="problem-link">LC #155</a>
+                            <p>Stack with O(1) minimum retrieval</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Evaluate Reverse Polish Notation</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" class="problem-link">LC #150</a>
+                            <p>Stack for expression evaluation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Daily Temperatures</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/daily-temperatures/" class="problem-link">LC #739</a>
+                            <p>Monotonic stack for next greater element</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Implement Queue using Stacks</div>
+                            <span class="difficulty easy">Easy</span>
+                            <a href="https://leetcode.com/problems/implement-queue-using-stacks/" class="problem-link">LC #232</a>
+                            <p>Queue implementation with two stacks</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">9. LRU Cache</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/lru-cache/" class="problem-link">LC #146</a>
+                            <p>Doubly linked list + hash map</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">10. Copy List with Random Pointer</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/copy-list-with-random-pointer/" class="problem-link">LC #138</a>
+                            <p>Deep copy of complex linked list</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7: Mixed Pattern Practice -->
+            <div class="day-section">
+                <div class="day-header">
+                    🎯 Day 7: Mixed Pattern Practice (57 Medium-Hard Problems)
+                </div>
+                <div class="day-content">
+                    <div class="pattern-info">
+                        <strong>🎯 Pattern Focus:</strong> Integrate all patterns learned this week through challenging mixed problems.
+                    </div>
+                    
+                    <div class="key-concepts">
+                        <h4>🔑 Key Concepts:</h4>
+                        <ul class="concept-list">
+                            <li>Pattern recognition in complex problems</li>
+                            <li>Combining multiple techniques</li>
+                            <li>Optimization and edge case handling</li>
+                            <li>Time and space complexity analysis</li>
+                        </ul>
+                    </div>
+
+                    <div class="pattern-template">
+                        <h4>🔧 Mixed Pattern Examples:</h4>
+                        <div class="code-template">// Example: Longest Palindromic Substring (Expand Around Centers)
+function longestPalindrome(s) {
+    let start = 0, maxLen = 0;
+    
+    for (let i = 0; i < s.length; i++) {
+        // Check for odd length palindromes
+        let len1 = expandAroundCenter(s, i, i);
+        
+        // Check for even length palindromes
+        let len2 = expandAroundCenter(s, i, i + 1);
+        
+        let len = Math.max(len1, len2);
+        
+        if (len > maxLen) {
+            maxLen = len;
+            start = i - Math.floor((len - 1) / 2);
+        }
+    }
+    
+    return s.substring(start, start + maxLen);
+}
+
+function expandAroundCenter(s, left, right) {
+    while (left >= 0 && right < s.length && 
+           s[left] === s[right]) {
+        left--;
+        right++;
+    }
+    
+    return right - left - 1;
+}
+
+// Example: Merge Intervals (Sorting + Two Pointers)
+function merge(intervals) {
+    if (intervals.length <= 1) {
+        return intervals;
+    }
+    
+    // Sort by start time
+    intervals.sort((a, b) => a[0] - b[0]);
+    
+    let merged = [intervals[0]];
+    
+    for (let i = 1; i < intervals.length; i++) {
+        let current = intervals[i];
+        let lastMerged = merged[merged.length - 1];
+        
+        if (current[0] <= lastMerged[1]) {
+            // Overlapping intervals, merge them
+            lastMerged[1] = Math.max(lastMerged[1], current[1]);
+        } else {
+            // Non-overlapping interval
+            merged.push(current);
+        }
+    }
+    
+    return merged;
+}</div>
+                    </div>
+
+                    <div class="stats-box">
+                        <div class="problem-count">20</div>
+                        <div>High-Frequency Mixed Problems</div>
+                    </div>
+
+                    <div class="problems-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">1. Longest Palindromic Substring</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/longest-palindromic-substring/" class="problem-link">LC #5</a>
+                            <p>Expand around centers + sliding window</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">2. Group Anagrams</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/group-anagrams/" class="problem-link">LC #49</a>
+                            <p>String manipulation + hash map</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">3. Spiral Matrix</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/spiral-matrix/" class="problem-link">LC #54</a>
+                            <p>Matrix traversal with boundaries</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">4. Rotate Image</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/rotate-image/" class="problem-link">LC #48</a>
+                            <p>In-place matrix rotation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">5. Jump Game</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/jump-game/" class="problem-link">LC #55</a>
+                            <p>Greedy approach with array traversal</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">6. Merge Intervals</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/merge-intervals/" class="problem-link">LC #56</a>
+                            <p>Sorting + interval merging</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">7. Insert Interval</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/insert-interval/" class="problem-link">LC #57</a>
+                            <p>Interval insertion with merging</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">8. Unique Paths II</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/unique-paths-ii/" class="problem-link">LC #63</a>
+                            <p>DP with obstacles in grid</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">9. Set Matrix Zeroes</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/set-matrix-zeroes/" class="problem-link">LC #73</a>
+                            <p>In-place matrix modification</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">10. Sort Colors</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/sort-colors/" class="problem-link">LC #75</a>
+                            <p>Dutch flag algorithm (3-way partition)</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">11. Minimum Path Sum</div>
+                            <span class="difficulty medium">Medium</span>
+                            <a href="https://leetcode.com/problems/minimum-path-sum/" class="problem-link">LC #64</a>
+                            <p>DP on grid with path optimization</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">12. Edit Distance</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/edit-distance/" class="problem-link">LC #72</a>
+                            <p>2D DP for string transformation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">13. Largest Rectangle in Histogram</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" class="problem-link">LC #84</a>
+                            <p>Monotonic stack for area calculation</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">14. Maximal Rectangle</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/maximal-rectangle/" class="problem-link">LC #85</a>
+                            <p>Histogram + DP combination</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">15. Regular Expression Matching</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/regular-expression-matching/" class="problem-link">LC #10</a>
+                            <p>2D DP with pattern matching</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">16. Wildcard Matching</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/wildcard-matching/" class="problem-link">LC #44</a>
+                            <p>DP with wildcard patterns</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">17. First Missing Positive</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/first-missing-positive/" class="problem-link">LC #41</a>
+                            <p>Array as hash set technique</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">18. Longest Valid Parentheses</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/longest-valid-parentheses/" class="problem-link">LC #32</a>
+                            <p>Stack + DP for parentheses</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">19. Substring with Concatenation</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/substring-with-concatenation-of-all-words/" class="problem-link">LC #30</a>
+                            <p>Sliding window + hash map</p>
+                        </div>
+                        
+                        <div class="problem-card">
+                            <div class="problem-title">20. Median of Two Sorted Arrays</div>
+                            <span class="difficulty hard">Hard</span>
+                            <a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" class="problem-link">LC #4</a>
+                            <p>Advanced binary search partition</p>
+                        </div>
+                    </div>
+
+                    <div class="pattern-info" style="margin-top: 30px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left: 5px solid #0ea5e9;">
+                        <strong>🎯 Week 1 Complete Summary:</strong> You've now mastered 57+ problems across all major patterns:
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li><strong>Pattern Recognition:</strong> Identify optimal approach in < 30 seconds</li>
+                            <li><strong>Implementation Speed:</strong> Code solutions efficiently with proper syntax</li>
+                            <li><strong>Optimization Mastery:</strong> Understand time/space trade-offs</li>
+                            <li><strong>Edge Case Handling:</strong> Handle boundary conditions systematically</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

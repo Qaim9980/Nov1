@@ -1,0 +1,346 @@
+===============================================================================
+                    DATA STRUCTURES & ALGORITHMS - 45 DAYS COURSE
+                              WEEK 1: FOUNDATION & BASICS
+===============================================================================
+
+COURSE OVERVIEW:
+- 45 days comprehensive DSA course
+- Week 1: Foundation concepts and basic data structures
+- Focus on practical implementation and problem-solving
+
+===============================================================================
+                                   DAY 1
+                    INTRODUCTION TO DSA & COMPLEXITY ANALYSIS
+===============================================================================
+
+WHAT IS DATA STRUCTURE?
+- Way of organizing and storing data efficiently
+- Defines relationships between data elements
+- Enables efficient operations on data
+
+WHAT IS ALGORITHM?
+- Step-by-step procedure to solve problems
+- Finite sequence of well-defined instructions
+- Must terminate and produce correct output
+
+TIME COMPLEXITY ANALYSIS:
+Big O Notation:
+- O(1)     - Constant Time
+- O(log n) - Logarithmic Time  
+- O(n)     - Linear Time
+- O(n²)    - Quadratic Time
+- O(2^n)   - Exponential Time
+
+SPACE COMPLEXITY:
+- Memory usage as function of input size
+- Auxiliary space + Input space
+
+EXAMPLE CODE:
+```
+function findMax(arr) {
+    let max = arr[0];           // O(1)
+    for(let i = 1; i < arr.length; i++) {  // O(n)
+        if(arr[i] > max) {
+            max = arr[i];       // O(1)
+        }
+    }
+    return max;                 // O(1)
+}
+// Overall: Time O(n), Space O(1)
+```
+
+===============================================================================
+                                   DAY 2
+                              ARRAYS - FOUNDATION
+===============================================================================
+
+ARRAY PROPERTIES:
+- Fixed size collection
+- Elements of same data type
+- Contiguous memory allocation
+- Zero-based indexing
+- Random access O(1)
+
+BASIC OPERATIONS:
+- Access: O(1)
+- Search: O(n)
+- Insert: O(n) 
+- Delete: O(n)
+
+ARRAY REVERSAL:
+```
+function reverseArray(arr) {
+    let start = 0, end = arr.length - 1;
+    while(start < end) {
+        [arr[start], arr[end]] = [arr[end], arr[start]];
+        start++;
+        end--;
+    }
+    return arr;
+}
+// Time: O(n), Space: O(1)
+```
+
+PRACTICE PROBLEMS:
+1. Find maximum and minimum element
+2. Sum of all elements
+3. Rotate array by k positions
+4. Remove duplicates
+
+===============================================================================
+                                   DAY 3
+                            SEARCHING ALGORITHMS
+===============================================================================
+
+LINEAR SEARCH:
+- Check each element sequentially
+- Works on unsorted arrays
+- Time: O(n), Space: O(1)
+
+```
+function linearSearch(arr, target) {
+    for(let i = 0; i < arr.length; i++) {
+        if(arr[i] === target) return i;
+    }
+    return -1;
+}
+```
+
+BINARY SEARCH:
+- Divide and conquer approach
+- Requires sorted array
+- Time: O(log n), Space: O(1)
+
+```
+function binarySearch(arr, target) {
+    let left = 0, right = arr.length - 1;
+    while(left <= right) {
+        let mid = Math.floor((left + right) / 2);
+        if(arr[mid] === target) return mid;
+        if(arr[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+```
+
+===============================================================================
+                                   DAY 4
+                            SORTING ALGORITHMS
+===============================================================================
+
+BUBBLE SORT:
+- Compare adjacent elements and swap
+- Time: O(n²), Space: O(1)
+- Stable sorting algorithm
+
+```
+function bubbleSort(arr) {
+    for(let i = 0; i < arr.length-1; i++) {
+        for(let j = 0; j < arr.length-i-1; j++) {
+            if(arr[j] > arr[j+1]) {
+                [arr[j], arr[j+1]] = [arr[j+1], arr[j]];
+            }
+        }
+    }
+    return arr;
+}
+```
+
+SELECTION SORT:
+- Find minimum and place at beginning
+- Time: O(n²), Space: O(1)
+- Not stable
+
+```
+function selectionSort(arr) {
+    for(let i = 0; i < arr.length-1; i++) {
+        let minIdx = i;
+        for(let j = i+1; j < arr.length; j++) {
+            if(arr[j] < arr[minIdx]) minIdx = j;
+        }
+        [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+    }
+    return arr;
+}
+```
+
+INSERTION SORT:
+- Insert each element in correct position
+- Time: O(n²) worst, O(n) best, Space: O(1)
+- Stable and adaptive
+
+===============================================================================
+                                   DAY 5
+                              STRING OPERATIONS
+===============================================================================
+
+STRING BASICS:
+- Sequence of characters
+- Immutable in many languages
+- Common operations: length, access, substring
+
+STRING REVERSAL:
+```
+function reverseString(str) {
+    return str.split('').reverse().join('');
+}
+```
+
+PALINDROME CHECK:
+```
+function isPalindrome(str) {
+    let left = 0, right = str.length - 1;
+    while(left < right) {
+        if(str[left] !== str[right]) return false;
+        left++; right--;
+    }
+    return true;
+}
+```
+
+CHARACTER FREQUENCY:
+```
+function charFrequency(str) {
+    let freq = {};
+    for(let char of str) {
+        freq[char] = (freq[char] || 0) + 1;
+    }
+    return freq;
+}
+```
+
+===============================================================================
+                                   DAY 6
+                          LINKED LISTS - INTRODUCTION
+===============================================================================
+
+LINKED LIST PROPERTIES:
+- Dynamic size
+- Non-contiguous memory
+- Sequential access
+- Efficient insertion/deletion
+
+NODE STRUCTURE:
+```
+class ListNode {
+    constructor(data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+```
+
+BASIC OPERATIONS:
+```
+class LinkedList {
+    constructor() {
+        this.head = null;
+    }
+    
+    insertAtBeginning(data) {
+        let newNode = new ListNode(data);
+        newNode.next = this.head;
+        this.head = newNode;
+    }
+    
+    display() {
+        let result = [];
+        let current = this.head;
+        while(current) {
+            result.push(current.data);
+            current = current.next;
+        }
+        return result;
+    }
+}
+```
+
+===============================================================================
+                                   DAY 7
+                        LINKED LISTS - ADVANCED OPERATIONS
+===============================================================================
+
+DELETION OPERATIONS:
+```
+deleteByValue(target) {
+    if(!this.head) return false;
+    
+    if(this.head.data === target) {
+        this.head = this.head.next;
+        return true;
+    }
+    
+    let current = this.head;
+    while(current.next && current.next.data !== target) {
+        current = current.next;
+    }
+    
+    if(current.next) {
+        current.next = current.next.next;
+        return true;
+    }
+    return false;
+}
+```
+
+REVERSE LINKED LIST:
+```
+reverse() {
+    let prev = null, current = this.head;
+    while(current) {
+        let next = current.next;
+        current.next = prev;
+        prev = current;
+        current = next;
+    }
+    this.head = prev;
+}
+```
+
+FIND MIDDLE ELEMENT (Two Pointer Technique):
+```
+findMiddle() {
+    let slow = this.head, fast = this.head;
+    while(fast && fast.next) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow ? slow.data : null;
+}
+```
+
+===============================================================================
+                              WEEK 1 SUMMARY
+===============================================================================
+
+CONCEPTS COVERED:
+✓ Time and Space Complexity Analysis
+✓ Array operations and algorithms
+✓ Searching algorithms (Linear, Binary)
+✓ Basic sorting algorithms
+✓ String manipulation techniques
+✓ Linked list implementation and operations
+
+KEY TAKEAWAYS:
+- Master Big O notation for algorithm analysis
+- Understand trade-offs between time and space
+- Practice implementation of basic data structures
+- Focus on problem-solving patterns
+
+PRACTICE PROBLEMS FOR WEEK 1:
+1. Two Sum Problem
+2. Maximum Subarray (Kadane's Algorithm)
+3. Valid Anagram
+4. Merge Two Sorted Lists
+5. Remove Duplicates from Sorted Array
+6. Rotate Array
+7. First Unique Character in String
+8. Linked List Cycle Detection
+
+NEXT WEEK PREVIEW:
+Week 2 will cover Stacks, Queues, Recursion, and advanced sorting algorithms.
+
+===============================================================================
+                                END OF WEEK 1
+===============================================================================

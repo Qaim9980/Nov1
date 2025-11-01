@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 1 Python - Complete Guide & Interview Prep</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333; line-height: 1.6; 
+        }
+        .container { 
+            max-width: 1200px; margin: 0 auto; padding: 20px;
+            background: rgba(255,255,255,0.95); border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); margin-top: 20px;
+        }
+        .header { 
+            text-align: center; padding: 40px 20px; 
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white; border-radius: 15px; margin-bottom: 30px;
+        }
+        .header h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .nav { 
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+            background: #2c3e50; padding: 20px; border-radius: 15px; margin-bottom: 30px;
+        }
+        .nav a { 
+            color: white; text-decoration: none; padding: 12px 20px;
+            background: #34495e; border-radius: 25px; transition: all 0.3s;
+            font-weight: 500;
+        }
+        .nav a:hover { background: #e74c3c; transform: translateY(-2px); }
+        
+        .section { 
+            background: white; margin: 20px 0; padding: 30px; 
+            border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #3498db;
+        }
+        .section h2 { 
+            color: #2c3e50; font-size: 2rem; margin-bottom: 20px;
+            border-bottom: 3px solid #3498db; padding-bottom: 10px;
+        }
+        .section h3 { color: #e74c3c; margin: 25px 0 15px 0; font-size: 1.4rem; }
+        
+        .code { 
+            background: #1e1e1e; color: #f8f8f2; padding: 20px; 
+            border-radius: 10px; font-family: 'Courier New', monospace;
+            margin: 15px 0; overflow-x: auto; border-left: 4px solid #50fa7b;
+        }
+        .example { 
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 4px solid #ff6b6b; padding: 20px; margin: 15px 0;
+            border-radius: 10px;
+        }
+        
+        table { 
+            width: 100%; border-collapse: collapse; margin: 20px 0;
+            border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: linear-gradient(45deg, #667eea, #764ba2); color: white; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        
+        .highlight { 
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px; border-radius: 10px; margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .interview-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 5px solid #e74c3c;
+        }
+        .question { 
+            background: white; margin: 15px 0; padding: 20px; 
+            border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        .question h4 { color: #2c3e50; margin-bottom: 10px; }
+        .answer { 
+            background: #f8f9fa; padding: 15px; border-radius: 8px; 
+            margin-top: 10px; border-left: 3px solid #27ae60;
+        }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { 
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        
+        .footer { 
+            text-align: center; padding: 30px; margin-top: 40px;
+            background: linear-gradient(45deg, #2c3e50, #34495e);
+            color: white; border-radius: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .nav { flex-direction: column; }
+            .container { margin: 10px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐍 Day 1 Python Mastery</h1>
+            <p>Complete Learning Guide + Interview Preparation</p>
+        </div>
+
+        <nav class="nav">
+            <a href="#basics">🚀 Basics</a>
+            <a href="#variables">📊 Variables</a>
+            <a href="#strings">📝 Strings</a>
+            <a href="#numbers">🔢 Numbers</a>
+            <a href="#structures">📋 Data Structures</a>
+            <a href="#control">🔄 Control Flow</a>
+            <a href="#functions">⚡ Functions</a>
+            <a href="#files">📁 Files</a>
+            <a href="#interview">💼 Interview Q&A</a>
+        </nav>
+
+        <div id="basics" class="section">
+            <h2>🚀 Python Fundamentals</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>What is Python?</h3>
+                    <ul>
+                        <li>🎯 High-level programming language</li>
+                        <li>⚡ Interpreted (no compilation)</li>
+                        <li>🌐 Cross-platform compatibility</li>
+                        <li>🔥 Used in AI, web dev, data science</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>📐 Indentation-based syntax</li>
+                        <li>💬 Comments with # symbol</li>
+                        <li>🔤 Case sensitive</li>
+                        <li>🚫 No semicolons needed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="variables" class="section">
+            <h2>📊 Variables & Data Types</h2>
+            
+            <h3>Creating Variables</h3>
+            <div class="code">name = "Alice"      # String
+age = 25           # Integer
+height = 5.6       # Float
+is_student = True  # Boolean</div>
+
+            <table>
+                <tr><th>Type</th><th>Description</th><th>Example</th><th>Use Case</th></tr>
+                <tr><td>str</td><td>Text data</td><td>"Hello World"</td><td>Names, messages</td></tr>
+                <tr><td>int</td><td>Whole numbers</td><td>42, -10</td><td>Counting, IDs</td></tr>
+                <tr><td>float</td><td>Decimal numbers</td><td>3.14, -2.5</td><td>Measurements</td></tr>
+                <tr><td>bool</td><td>True/False</td><td>True, False</td><td>Conditions</td></tr>
+            </table>
+
+            <div class="example">
+                <strong>💡 Type Checking:</strong>
+                <div class="code">print(type(name))     # &lt;class 'str'&gt;
+print(isinstance(age, int))  # True</div>
+            </div>
+        </div>
+
+        <div id="strings" class="section">
+            <h2>📝 String Operations</h2>
+            
+            <div class="code">text = "Python Programming"
+print(text.upper())      # PYTHON PROGRAMMING
+print(text.lower())      # python programming
+print(text.title())      # Python Programming
+print(len(text))         # 18
+print(text[0:6])         # Python</div>
+
+            <table>
+                <tr><th>Method</th><th>Function</th><th>Example</th></tr>
+                <tr><td>.upper()</td><td>UPPERCASE</td><td>"hello".upper() → "HELLO"</td></tr>
+                <tr><td>.lower()</td><td>lowercase</td><td>"HELLO".lower() → "hello"</td></tr>
+                <tr><td>.strip()</td><td>Remove spaces</td><td>" hi ".strip() → "hi"</td></tr>
+                <tr><td>.replace()</td><td>Replace text</td><td>"hi".replace("h","H") → "Hi"</td></tr>
+                <tr><td>.split()</td><td>Split into list</td><td>"a,b".split(",") → ["a","b"]</td></tr>
+            </table>
+        </div>
+
+        <div id="numbers" class="section">
+            <h2>🔢 Numbers & Math</h2>
+            
+            <table>
+                <tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr>
+                <tr><td>+</td><td>Addition</td><td>5 + 3</td><td>8</td></tr>
+                <tr><td>-</td><td>Subtraction</td><td>5 - 3</td><td>2</td></tr>
+                <tr><td>*</td><td>Multiplication</td><td>5 * 3</td><td>15</td></tr>
+                <tr><td>/</td><td>Division</td><td>10 / 3</td><td>3.33</td></tr>
+                <tr><td>//</td><td>Floor Division</td><td>10 // 3</td><td>3</td></tr>
+                <tr><td>%</td><td>Modulus</td><td>10 % 3</td><td>1</td></tr>
+                <tr><td>**</td><td>Power</td><td>2 ** 3</td><td>8</td></tr>
+            </table>
+        </div>
+
+        <div id="structures" class="section">
+            <h2>📋 Data Structures</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Lists</h3>
+                    <div class="code">fruits = ["apple", "banana"]
+fruits.append("orange")
+fruits.remove("banana")
+print(fruits[0])  # apple</div>
+                </div>
+                <div class="card">
+                    <h3>Dictionaries</h3>
+                    <div class="code">person = {"name": "Alice", "age": 25}
+person["city"] = "NYC"
+print(person["name"])  # Alice</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="control" class="section">
+            <h2>🔄 Control Flow</h2>
+            
+            <h3>Conditional Statements</h3>
+            <div class="code">score = 85
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"</div>
+
+            <h3>Loops</h3>
+            <div class="example">
+                <div class="code"># For loop
+for i in range(5):
+    print(i)
+
+# While loop
+count = 0
+while count < 3:
+    print(count)
+    count += 1</div>
+            </div>
+        </div>
+
+        <div id="functions" class="section">
+            <h2>⚡ Functions</h2>
+            
+            <div class="code">def greet(name, age=18):
+    """Greet a person with optional age"""
+    return f"Hello {name}, you are {age} years old"
+
+# Usage
+message = greet("Alice", 25)
+print(message)  # Hello Alice, you are 25 years old</div>
+        </div>
+
+        <div id="files" class="section">
+            <h2>📁 Files & Error Handling</h2>
+            
+            <div class="code"># File operations
+with open("data.txt", "w") as file:
+    file.write("Hello Python!")
+
+# Error handling
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero!")</div>
+        </div>
+
+        <div id="interview" class="section interview-section">
+            <h2>💼 Python Interview Questions & Answers</h2>
+            
+            <div class="question">
+                <h4>Q1: What is Python and why is it popular?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Python is a high-level, interpreted programming language known for its simple syntax and readability. It's popular because:
+                    <ul>
+                        <li>Easy to learn and write</li>
+                        <li>Extensive libraries (NumPy, Pandas, Django)</li>
+                        <li>Cross-platform compatibility</li>
+                        <li>Strong community support</li>
+                        <li>Versatile (web dev, AI, data science, automation)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q2: What are Python's data types?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Python has several built-in data types:
+                    <div class="code">int: 42, -10, 0
+float: 3.14, -2.5
+str: "Hello", 'World'
+bool: True, False
+list: [1, 2, 3]
+tuple: (1, 2, 3)
+dict: {"key": "value"}
+set: {1, 2, 3}</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q3: What's the difference between list and tuple?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong>
+                    <table>
+                        <tr><th>List</th><th>Tuple</th></tr>
+                        <tr><td>Mutable (can change)</td><td>Immutable (cannot change)</td></tr>
+                        <tr><td>[1, 2, 3]</td><td>(1, 2, 3)</td></tr>
+                        <tr><td>Slower</td><td>Faster</td></tr>
+                        <tr><td>More memory</td><td>Less memory</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q4: Explain list comprehension with example</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> List comprehension is a concise way to create lists:
+                    <div class="code"># Traditional way
+squares = []
+for i in range(5):
+    squares.append(i**2)
+
+# List comprehension
+squares = [i**2 for i in range(5)]
+# Result: [0, 1, 4, 9, 16]
+
+# With condition
+evens = [x for x in range(10) if x % 2 == 0]
+# Result: [0, 2, 4, 6, 8]</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q5: What is the difference between == and is?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong>
+                    <ul>
+                        <li><strong>==</strong> compares values</li>
+                        <li><strong>is</strong> compares object identity (memory location)</li>
+                    </ul>
+                    <div class="code">a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+
+print(a == b)  # True (same values)
+print(a is b)  # False (different objects)
+print(a is c)  # True (same object)</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q6: How do you handle exceptions in Python?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Use try-except blocks:
+                    <div class="code">try:
+    number = int(input("Enter number: "))
+    result = 10 / number
+except ValueError:
+    print("Invalid input!")
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+except Exception as e:
+    print(f"Error: {e}")
+else:
+    print(f"Result: {result}")
+finally:
+    print("Cleanup code here")</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q7: What are Python functions? Write a simple example.</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Functions are reusable blocks of code:
+                    <div class="code">def calculate_area(length, width=1):
+    """Calculate rectangle area with default width"""
+    return length * width
+
+# Usage
+area1 = calculate_area(5, 3)    # 15
+area2 = calculate_area(5)       # 5 (uses default width)</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q8: Explain Python's indentation</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Python uses indentation to define code blocks instead of braces {}:
+                    <div class="code">if True:
+    print("This is indented")    # 4 spaces
+    if True:
+        print("Nested indent")   # 8 spaces
+print("Back to no indent")       # 0 spaces</div>
+                    <p><strong>Rules:</strong> Use 4 spaces per level, be consistent, avoid mixing tabs and spaces.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q9: What are Python modules? How to import them?</h4>
+                <div class="answer">
+                    <strong>Answer:</strong> Modules are files containing Python code that can be imported:
+                    <div class="code"># Different import methods
+import math
+from math import sqrt, pi
+from datetime import datetime as dt
+import random as rand
+
+# Usage
+print(math.sqrt(16))    # 4.0
+print(sqrt(25))         # 5.0
+print(dt.now())         # Current time
+print(rand.randint(1,10)) # Random number</div>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>Q10: Write a program to find the largest number in a list</h4>
+                <div class="answer">
+                    <strong>Answer:</strong>
+                    <div class="code"># Method 1: Using built-in max()
+numbers = [3, 7, 2, 9, 1, 8]
+largest = max(numbers)
+
+# Method 2: Manual approach
+def find_largest(nums):
+    if not nums:
+        return None
+    largest = nums[0]
+    for num in nums:
+        if num > largest:
+            largest = num
+    return largest
+
+result = find_largest([3, 7, 2, 9, 1, 8])
+print(result)  # 9</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h2>🎯 Quick Reference Cheat Sheet</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Built-in Functions</h3>
+                    <p><strong>print(), input(), len(), type(), range(), int(), float(), str(), max(), min(), sum()</strong></p>
+                </div>
+                <div class="card">
+                    <h3>String Methods</h3>
+                    <p><strong>.upper(), .lower(), .strip(), .replace(), .split(), .join(), .find(), .count()</strong></p>
+                </div>
+                <div class="card">
+                    <h3>List Methods</h3>
+                    <p><strong>.append(), .insert(), .remove(), .pop(), .sort(), .reverse(), .index(), .count()</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Dictionary Methods</h3>
+                    <p><strong>.keys(), .values(), .items(), .get(), .pop(), .update(), .clear()</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎉 Congratulations!</h3>
+            <p>You've mastered Day 1 Python fundamentals and interview preparation!</p>
+            <p><strong>Next Steps:</strong> Practice coding problems, build projects, prepare for Day 2 - OOP</p>
+        </div>
+    </div>
+</body>
+</html>
